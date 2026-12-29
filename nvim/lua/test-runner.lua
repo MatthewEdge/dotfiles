@@ -82,6 +82,9 @@ end
 local ns = vim.api.nvim_create_namespace('test-runner')
 local group = vim.api.nvim_create_augroup('test-runner', { clear = true })
 
+-- global so it also works from inside the output split
+vim.keymap.set('n', '<leader>tr', out.toggle, { desc = 'Toggle test results' })
+
 vim.api.nvim_create_autocmd('BufEnter', {
     group = group,
     pattern = '*.go',

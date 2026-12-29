@@ -6,6 +6,31 @@ local M = {}
 M.new = function()
     local self = { buf = nil }
 
+    -- show puts the existing buffer back in a split, keeping focus where it is
+    local show = function()
+        local orig_win = vim.api.nvim_get_current_win()
+        vim.cmd('botright vertical sbuffer ' .. self.buf)
+        vim.api.nvim_set_current_win(orig_win)
+    end
+
+    -- toggle closes the split if visible, otherwise it reopens with the last
+    -- output. Does nothing if no tests have run yet
+    self.toggle = function()
+        if not self.buf or not vim.api.nvim_buf_is_valid(self.buf) then
+            return
+        end
+
+        local wins = vim.fn.win_findbuf(self.buf)
+        if #wins == 0 then
+            show()
+            return
+        end
+
+        for _, win in ipairs(wins) do
+            vim.api.nvim_win_close(win, false)
+        end
+    end
+
     -- open creates (or re-opens) a botright vertical new buffer. The original
     -- window regains focus once the buffer is created
     self.open = function()
@@ -14,8 +39,7 @@ M.new = function()
         if self.buf and vim.api.nvim_buf_is_valid(self.buf) then
             vim.api.nvim_buf_set_lines(self.buf, 0, -1, false, {})
             if not vim.fn.win_findbuf(self.buf)[1] then
-                vim.cmd('botright vertical sbuffer ' .. self.buf)
-                vim.api.nvim_set_current_win(orig_win)
+                show()
             end
             return self.buf
         end
