@@ -3,6 +3,7 @@
 set -ex
 
 ORIG=$(pwd)
+PACKMGR="apt"
 
 # Dev Dependencies and tooling that, sadly, change between distros
 if [ "$PACKMGR" == "pacman" ]; then
@@ -22,7 +23,7 @@ else
 fi
 cd $HOME/neovim
 
-git checkout release-0.12
+git checkout release-0.13
 
 rm -rf build/  # clear the CMake cache
 rm -rf .deps/  # ensure clean deps builds 
