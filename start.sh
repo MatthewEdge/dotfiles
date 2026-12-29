@@ -40,23 +40,7 @@ echo "Go expected in /usr/local/bin/go as site describes."
 read x
 export PATH=$PATH:/usr/local/go/bin
 
-# Note: this may fail on some systems for...calendar dependencies. wat
-# update deps should resolve this issue
-if [ "$PACKMGR" == "pacman" ]; then
-    sudo $INSTALL protobuf
-elif ["$PACKMGR" == "apt" ]; then
-    sudo $INSTALL protobuf-compiler
-fi
-go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-#go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 go install github.com/go-delve/delve/cmd/dlv@latest
-
-# AWS CLI
-# curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscli.zip"
-# unzip awscli.zip
-# sudo ./aws/install
-# rm -rf ./aws
-# rm -f awscli.zip
 
 # Lastly - shell customizations
 ./symlink-config.sh
