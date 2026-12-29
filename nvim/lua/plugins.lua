@@ -15,9 +15,6 @@ vim.pack.add({
     -- {src = 'https://github.com//mini.pick'}
     -- {src = 'https://github.com//mini.extra'}
 
-    -- Symbol explore in Telescope
-    {src = 'https://github.com/stevearc/aerial.nvim'},
-
     -- LSP server installations
     {src = 'https://github.com/mason-org/mason.nvim'},
 

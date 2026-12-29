@@ -24,6 +24,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         -- nmap('<leader>gr', require('telescope.builtin').lsp_references, 'Goto References')
         nmap('<leader>go', vim.lsp.buf.type_definition, 'Goto type def')
         nmap('<leader>rn', vim.lsp.buf.rename, 'Rename symbol under cursor')
+        nmap('<leader>ss', vim.lsp.buf.document_symbol, '[S]how [S]ymbols')
         nmap('<leader>ca', vim.lsp.buf.code_action, 'Code Actions like auto-fix')
         nmap('<leader>dn', vim.diagnostic.open_float, 'Open Diagnostic float')
         nmap('[d', vim.diagnostic.goto_next, 'Next diagnostic')
