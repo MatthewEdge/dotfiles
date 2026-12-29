@@ -8,6 +8,7 @@ if [ -f "$EXPECTED_FILE" ]; then
 fi
 
 # NOTE: `-q` silences the agent and `-N` sets an empty password
+# TODO: mldsa44-ed25519 when more broadly supported
 ssh-keygen -t ed25519 -C $EMAIL -f $EXPECTED_FILE -q -N "${SSH_PASS}"
 
 # Ensure SSH agent is running
